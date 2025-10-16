@@ -1,0 +1,26 @@
+{
+    "test_time": "2025-10-16 14:13:55",
+    "results": [
+        {
+            "test": "\u5e94\u7528\u4fee\u590d",
+            "status": "success",
+            "message": "\u4fee\u590d\u65b9\u6848\u5df2\u5e94\u7528"
+        },
+        {
+            "test": "\u767b\u5f55\u6d4b\u8bd5",
+            "status": "error",
+            "message": "\u767b\u5f55\u5931\u8d25\uff0c\u672a\u83b7\u53d6\u5230Session ID"
+        },
+        {
+            "test": "\u8c03\u8bd5\u65e5\u5fd7\u68c0\u67e5",
+            "status": "success",
+            "message": "\u8c03\u8bd5\u65e5\u5fd7\u5df2\u751f\u6210"
+        }
+    ],
+    "summary": {
+        "total_tests": 3,
+        "passed": 2,
+        "failed": 1,
+        "success_rate": "66.67%"
+    }
+}

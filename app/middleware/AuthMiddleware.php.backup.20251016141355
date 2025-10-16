@@ -1,0 +1,49 @@
+<?php
+declare (strict_types = 1);
+
+namespace app\middleware;
+
+use think\facade\Session;
+use think\facade\Request;
+use app\model\User;
+
+/**
+ * 认证中间件
+ */
+class AuthMiddleware
+{
+    /**
+     * 处理请求
+     *
+     * @param \think\Request $request
+     * @param \Closure       $next
+     * @return Response
+     */
+    public function handle($request, \Closure $next)
+    {
+        // 检查是否已登录
+        if (!Session::has('user')) {
+            // AJAX请求返回JSON
+            if ($request->isAjax()) {
+                return json(['code' => 401, 'msg' => '请先登录']);
+            } else {
+                // 普通请求跳转到登录页，确保不添加.html扩展名
+                return redirect('/auth/login')->with('error', '请先登录');
+            }
+        }
+        
+        // 检查用户状态
+        $user = Session::get('user');
+        if ($user['status'] != 1) {
+            Session::delete('user');
+            
+            if ($request->isAjax()) {
+                return json(['code' => 403, 'msg' => '账户已被禁用']);
+            } else {
+                return redirect((string) url('/auth/login'))->with('error', '账户已被禁用');
+            }
+        }
+        
+        return $next($request);
+    }
+}

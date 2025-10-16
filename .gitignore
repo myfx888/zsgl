@@ -1,82 +1,24 @@
-# 操作系统生成的文件
+/.idea
+/.vscode
+/.htaccess
+/.env
+/.composer
+/build
+/runtime
+/vendor
+node_modules
+npm-debug.log
+yarn-error.log
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
 Thumbs.db
-
-# IDE 和编辑器文件
-.vscode/
-.idea/
+*.log
+*.cache
 *.swp
 *.swo
 *~
-
-# 日志文件
-*.log
-logs/
-
-# 临时文件
-tmp/
-temp/
-*.tmp
-*.temp
-
-# 编译和构建输出
-build/
-dist/
-out/
-*.class
-*.o
-*.pyc
-*.pyo
-
-# 依赖目录
-node_modules/
-vendor/
-
-# 环境配置文件
-.env
-.env.local
-.env.*.local
-
-# 数据库文件
-*.db
-*.sqlite
-*.sqlite3
-
-# 上传文件目录
-uploads/
-public/uploads/
-
-# 缓存目录
-cache/
-runtime/
-
-# 备份文件
-*.bak
-*.backup
-
-# 压缩文件
-*.zip
-*.rar
-*.7z
-*.tar.gz
-
-# 文档生成的临时文件
-docs/_build/
-docs/build/
-
-# 测试覆盖率报告
-coverage/
-.coverage
-
-# PHP 相关
-composer.lock
-.php_cs.cache
-
-# ThinkPHP 相关
-/runtime/
-/public/uploads/
+public/uploads/*
+public/storage/*
+public/exports/*
+/database/*.sql
+!database/structure.sql
+!database/init_data.sql

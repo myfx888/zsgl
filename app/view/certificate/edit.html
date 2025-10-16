@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑证书 - 船舶证书管理系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/css/ui-enhancements.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fc;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* 动态背景效果 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(78,115,223,0.05)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: backgroundMove 40s linear infinite;
+            z-index: -1;
+        }
+        
+        @keyframes backgroundMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(10px, 10px); }
+        }
+        
+        .navbar {
+            background-color: #4e73df;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .main-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+        
+        .card {
+            border-radius: 0.35rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0.5rem 2rem rgba(58, 59, 69, 0.2);
+        }
+        
+        .card-header {
+            background-color: #f8f9fc;
+            border-bottom: 1px solid #e3e6f0;
+            font-weight: 600;
+        }
+        
+        .form-control:focus {
+            border-color: #4e73df;
+            box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+        }
+        
+        .btn-primary {
+            background-color: #4e73df;
+            border-color: #4e73df;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2e59d9;
+            border-color: #2653d4;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(78, 115, 223, 0.3);
+        }
+        
+        .alert {
+            border-radius: 0.35rem;
+        }
+        
+        .file-upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 0.35rem;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .file-upload-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(78, 115, 223, 0.05) 0%, rgba(78, 115, 223, 0) 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .file-upload-area:hover::before {
+            opacity: 1;
+        }
+        
+        .file-upload-area:hover {
+            border-color: #4e73df;
+            background-color: rgba(78, 115, 223, 0.05);
+            transform: translateY(-2px);
+        }
+        
+        .file-upload-area.dragover {
+            border-color: #4e73df;
+            background-color: rgba(78, 115, 223, 0.1);
+            transform: scale(1.02);
+        }
+        
+        .file-info {
+            margin-top: 1rem;
+            padding: 0.5rem;
+            background-color: #f8f9fc;
+            border-radius: 0.35rem;
+            display: none;
+            border-left: 4px solid #4e73df;
+        }
+        
+        .form-text {
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+        
+        .required-field::after {
+            content: " *";
+            color: #dc3545;
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        
+        .loading-spinner {
+            width: 3rem;
+            height: 3rem;
+            border: 0.25rem solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .existing-file {
+            background: linear-gradient(135deg, #e7f1ff 0%, #f0f7ff 100%);
+            border-radius: 0.35rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .existing-file:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .page-header {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+        }
+        
+        .page-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #4e73df, #2e59d9);
+            border-radius: 2px;
+        }
+        
+        .form-group {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group:hover .form-control {
+            border-color: rgba(78, 115, 223, 0.5);
+        }
+        
+        .upload-progress {
+            height: 4px;
+            width: 100%;
+            background-color: #e9ecef;
+            border-radius: 2px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .upload-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4e73df, #2e59d9);
+            width: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .file-icon {
+            font-size: 3rem;
+            color: #6c757d;
+            transition: all 0.3s ease;
+        }
+        
+        .file-upload-area:hover .file-icon {
+            color: #4e73df;
+            transform: scale(1.1);
+        }
+        
+        .btn-action {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-action:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* 响应式优化 */
+        @media (max-width: 992px) {
+            .main-container {
+                padding: 1.5rem;
+                margin: 1rem auto;
+            }
+            
+            .page-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .page-header .btn {
+                padding: 0.375rem 0.75rem;
+                font-size: 0.875rem;
+            }
+            
+            .existing-file {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .existing-file div {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 1rem;
+                margin: 0.5rem auto;
+                max-width: 100%;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+                margin-bottom: 1rem;
+            }
+            
+            .page-header h2 {
+                font-size: 1.25rem;
+            }
+            
+            .card {
+                margin-bottom: 1rem;
+            }
+            
+            .card-header {
+                padding: 0.75rem 1rem;
+            }
+            
+            .card-body {
+                padding: 1rem;
+            }
+            
+            .form-floating {
+                margin-bottom: 1rem;
+            }
+            
+            .form-control {
+                padding: 0.75rem;
+            }
+            
+            .file-upload-area {
+                padding: 1.5rem;
+            }
+            
+            .file-upload-area i {
+                font-size: 2.5rem;
+            }
+            
+            .file-upload-area p {
+                font-size: 0.9rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .file-info {
+                padding: 0.75rem;
+            }
+            
+            .existing-file {
+                padding: 0.75rem;
+            }
+            
+            .d-grid.gap-2.d-md-flex {
+                flex-direction: column !important;
+            }
+            
+            .d-grid.gap-2.d-md-flex .btn {
+                width: 100%;
+            }
+            
+            .upload-progress {
+                height: 3px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .main-container {
+                padding: 0.75rem;
+                margin: 0.25rem auto;
+            }
+            
+            .page-header h2 {
+                font-size: 1.1rem;
+            }
+            
+            .card-header {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.9rem;
+            }
+            
+            .card-body {
+                padding: 0.75rem;
+            }
+            
+            .row.g-3 {
+                --bs-gutter-y: 0.5rem;
+            }
+            
+            .col-md-6 {
+                margin-bottom: 0.5rem;
+            }
+            
+            .form-label {
+                font-size: 0.9rem;
+                margin-bottom: 0.25rem;
+            }
+            
+            .form-control, .form-select {
+                padding: 0.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .file-upload-area {
+                padding: 1rem;
+            }
+            
+            .file-upload-area i {
+                font-size: 2rem;
+            }
+            
+            .file-upload-area p {
+                font-size: 0.8rem;
+            }
+            
+            .form-text {
+                font-size: 0.75rem;
+            }
+            
+            .btn {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.9rem;
+            }
+            
+            .existing-file {
+                padding: 0.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .existing-file .btn {
+                padding: 0.25rem 0.5rem;
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .main-container {
+                max-width: 950px;
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (min-width: 1200px) {
+            .main-container {
+                max-width: 1100px;
+                padding: 2.5rem;
+            }
+        }
+        
+        /* 横屏模式优化 */
+        @media (max-height: 700px) and (orientation: landscape) {
+            .main-container {
+                padding: 1rem;
+            }
+            
+            .page-header {
+                margin-bottom: 1rem;
+            }
+            
+            .card {
+                margin-bottom: 0.75rem;
+            }
+            
+            .card-body {
+                padding: 0.75rem;
+            }
+            
+            .form-floating {
+                margin-bottom: 0.75rem;
+            }
+            
+            .file-upload-area {
+                padding: 1rem;
+            }
+        }
+        
+        /* 高分辨率屏幕优化 */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .card {
+                box-shadow: 0 0.15rem 2rem rgba(58, 59, 69, 0.2);
+            }
+            
+            .file-upload-area {
+                border-width: 1px;
+            }
+        }
+        
+        /* 触摸设备优化 */
+        @media (hover: none) and (pointer: coarse) {
+            .btn {
+                min-height: 44px;
+                min-width: 44px;
+            }
+            
+            .form-control, .form-select {
+                min-height: 44px;
+            }
+            
+            .file-upload-area {
+                padding: 1.5rem;
+            }
+            
+            .existing-file .btn {
+                min-height: 44px;
+                min-width: 44px;
+                padding: 0.75rem;
+            }
+        }
+        
+        /* 表单验证提示响应式优化 */
+        @media (max-width: 576px) {
+            .invalid-feedback, .valid-feedback {
+                font-size: 0.75rem;
+                margin-top: 0.25rem;
+            }
+        }
+        
+        /* 导航栏响应式优化 */
+        @media (max-width: 768px) {
+            .navbar-nav.me-auto {
+                margin-bottom: 0.5rem;
+            }
+            
+            .navbar-nav {
+                text-align: center;
+            }
+            
+            .dropdown-menu {
+                position: absolute !important;
+                transform: translateX(-50%) !important;
+                left: 50% !important;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-shield-check me-2"></i>船舶证书管理系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/certificate/index">证书管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/search/advanced">高级搜索</a>
+                    </li>
+                    {if \app\service\AdminService::isAdmin()}
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/dashboard">管理后台</a>
+                    </li>
+                    {/if}
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle me-1"></i> {:session('user.real_name')}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="/user/profile">
+                                <i class="bi bi-person me-2"></i>个人资料
+                            </a></li>
+                            <li><a class="dropdown-item" href="/auth/changePassword">
+                                <i class="bi bi-key me-2"></i>修改密码
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/auth/logout">
+                                <i class="bi bi-box-arrow-right me-2"></i>退出登录
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>编辑证书</h2>
+            <a href="/certificate/detail/{$certificate.id}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i>返回详情
+            </a>
+        </div>
+        
+        <!-- 错误/成功消息 -->
+        {if session('error')}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            {:session('error')}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {/if}
+        
+        {if session('success')}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {:session('success')}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {/if}
+        
+        <!-- 编辑证书表单 -->
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-pencil-square me-1"></i>证书信息
+            </div>
+            <div class="card-body">
+                <form id="editCertificateForm">
+                    <input type="hidden" id="certificate_id" name="certificate_id" value="{$certificate.id}">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="certificate_name" class="form-label required-field">证书名称</label>
+                            <input type="text" class="form-control" id="certificate_name" name="certificate_name" value="{$certificate.certificate_name}" required>
+                            <div class="invalid-feedback">请输入证书名称</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="certificate_no" class="form-label required-field">证书编号</label>
+                            <input type="text" class="form-control" id="certificate_no" name="certificate_no" value="{$certificate.certificate_no}" required>
+                            <div class="invalid-feedback">请输入证书编号</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="certificate_type" class="form-label required-field">证书类型</label>
+                            <select class="form-select" id="certificate_type" name="certificate_type" required>
+                                <option value="">请选择证书类型</option>
+                                {foreach $certificateTypes as $type}
+                                <option value="{$type.type_name}" {if $certificate.certificate_type == $type.type_name}selected{/if}>{$type.type_name}</option>
+                                {/foreach}
+                            </select>
+                            <div class="invalid-feedback">请选择证书类型</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="ship_id" class="form-label">关联船舶</label>
+                            <select class="form-select" id="ship_id" name="ship_id">
+                                <option value="">请选择船舶</option>
+                                {foreach $ships as $ship}
+                                <option value="{$ship.id}" {if $certificate.ship_id == $ship.id}selected{/if}>{$ship.ship_name}</option>
+                                {/foreach}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="issue_date" class="form-label">发证日期</label>
+                            <input type="date" class="form-control" id="issue_date" name="issue_date" value="{$certificate.issue_date}">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="expire_date" class="form-label">到期日期</label>
+                            <input type="date" class="form-control" id="expire_date" name="expire_date" value="{$certificate.expire_date}">
+                            <div class="form-text">留空表示长期有效</div>
+                        </div>
+                        <div class="col-12">
+                            <label for="issue_authority" class="form-label">发证机关</label>
+                            <input type="text" class="form-control" id="issue_authority" name="issue_authority" value="{$certificate.issue_authority}">
+                        </div>
+                        <div class="col-12">
+                            <label for="certificate_file" class="form-label">证书文件</label>
+                            {if $certificate.certificate_file}
+                            <div class="existing-file">
+                                <div>
+                                    <i class="bi bi-file-earmark-text me-2"></i>
+                                    <span>当前文件: {$certificate.certificate_file}</span>
+                                </div>
+                                <div>
+                                    <a href="/certificate/download/{$certificate.id}" class="btn btn-sm btn-outline-primary me-2">
+                                        <i class="bi bi-download"></i> 下载
+                                    </a>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="showReplaceFileArea()">
+                                        <i class="bi bi-arrow-clockwise"></i> 替换
+                                    </button>
+                                </div>
+                            </div>
+                            {/if}
+                            <div class="file-upload-area" id="fileUploadArea" {if $certificate.certificate_file}style="display:none;"{/if}>
+                                <i class="bi bi-cloud-upload" style="font-size: 3rem; color: #6c757d;"></i>
+                                <p class="mt-2 mb-0">点击或拖拽文件到此处上传</p>
+                                <p class="form-text">支持PDF、Word、Excel、图片等格式，最大10MB</p>
+                                <input type="file" id="certificate_file" name="certificate_file" style="display: none;">
+                            </div>
+                            <div class="file-info" id="fileInfo">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span id="fileName"></span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" id="removeFile">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label for="remarks" class="form-label">备注</label>
+                            <textarea class="form-control" id="remarks" name="remarks" rows="3">{$certificate.remarks}</textarea>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a href="/certificate/detail/{$certificate.id}" class="btn btn-outline-secondary me-md-2">取消</a>
+                                <button type="submit" class="btn btn-primary" id="saveBtn">
+                                    <i class="bi bi-check-circle me-1"></i>保存更改
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载遮罩 -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            let uploadedFile = null;
+            let fileReplaced = false;
+            
+            // 文件上传区域点击
+            $('#fileUploadArea').on('click', function() {
+                $('#certificate_file').click();
+            });
+            
+            // 文件选择
+            $('#certificate_file').on('change', function() {
+                const file = this.files[0];
+                if (file) {
+                    uploadFile(file);
+                }
+            });
+            
+            // 拖拽上传
+            $('#fileUploadArea').on('dragover', function(e) {
+                e.preventDefault();
+                $(this).addClass('dragover');
+            });
+            
+            $('#fileUploadArea').on('dragleave', function(e) {
+                e.preventDefault();
+                $(this).removeClass('dragover');
+            });
+            
+            $('#fileUploadArea').on('drop', function(e) {
+                e.preventDefault();
+                $(this).removeClass('dragover');
+                
+                const files = e.originalEvent.dataTransfer.files;
+                if (files.length > 0) {
+                    uploadFile(files[0]);
+                }
+            });
+            
+            // 移除文件
+            $('#removeFile').on('click', function() {
+                uploadedFile = null;
+                fileReplaced = true;
+                $('#certificate_file').val('');
+                $('#fileInfo').hide();
+                showAlert('文件已移除', 'info');
+            });
+            
+            // 表单提交
+            $('#editCertificateForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                // 清除之前的验证状态
+                $(this).find('.is-invalid').removeClass('is-invalid');
+                
+                const certificateName = $('#certificate_name').val().trim();
+                const certificateNo = $('#certificate_no').val().trim();
+                const certificateType = $('#certificate_type').val();
+                const issueDate = $('#issue_date').val();
+                const expireDate = $('#expire_date').val();
+                
+                // 表单验证
+                let isValid = true;
+                
+                if (!certificateName) {
+                    $('#certificate_name').addClass('is-invalid');
+                    isValid = false;
+                }
+                
+                if (!certificateNo) {
+                    $('#certificate_no').addClass('is-invalid');
+                    isValid = false;
+                }
+                
+                if (!certificateType) {
+                    $('#certificate_type').addClass('is-invalid');
+                    isValid = false;
+                }
+                
+                // 检查发证日期和到期日期
+                if (issueDate && expireDate && new Date(issueDate) > new Date(expireDate)) {
+                    showAlert('发证日期不能晚于到期日期', 'danger');
+                    isValid = false;
+                }
+                
+                if (!isValid) {
+                    showAlert('请填写所有必填字段', 'danger');
+                    return;
+                }
+                
+                // 禁用保存按钮
+                const saveBtn = $('#saveBtn');
+                saveBtn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1" role="status"></span>保存中...');
+                
+                // 准备表单数据
+                const formData = {
+                    certificate_id: $('#certificate_id').val(),
+                    certificate_name: certificateName,
+                    certificate_no: certificateNo,
+                    certificate_type: certificateType,
+                    ship_id: $('#ship_id').val(),
+                    issue_date: issueDate,
+                    expire_date: expireDate,
+                    issue_authority: $('#issue_authority').val(),
+                    remarks: $('#remarks').val(),
+                    file_replaced: fileReplaced
+                };
+                
+                // 如果有上传的文件，添加文件路径
+                if (uploadedFile) {
+                    formData.certificate_file = uploadedFile.file_path;
+                }
+                
+                // 发送更新请求
+                $.ajax({
+                    url: '/certificate/doEdit',
+                    type: 'POST',
+                    data: formData,
+                    dataType: 'json',
+                    success: function(response) {
+                        if (response.code === 200) {
+                            showAlert('证书更新成功', 'success');
+                            setTimeout(function() {
+                                window.location.href = '/certificate/detail/' + formData.certificate_id;
+                            }, 1500);
+                        } else {
+                            showAlert(response.msg, 'danger');
+                            saveBtn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>保存更改');
+                        }
+                    },
+                    error: function() {
+                        showAlert('更新失败，请重试', 'danger');
+                        saveBtn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>保存更改');
+                    }
+                });
+            });
+            
+            // 上传文件
+            function uploadFile(file) {
+                // 验证文件大小
+                if (file.size > 10 * 1024 * 1024) {
+                    showAlert('文件大小不能超过10MB', 'danger');
+                    return;
+                }
+                
+                showLoading();
+                
+                const formData = new FormData();
+                formData.append('file', file);
+                
+                $.ajax({
+                    url: '/certificate/uploadFile',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        hideLoading();
+                        if (response.code === 200) {
+                            uploadedFile = response.data;
+                            fileReplaced = true;
+                            $('#fileName').text(response.data.file_name);
+                            $('#fileInfo').show();
+                            showAlert('文件上传成功', 'success');
+                        } else {
+                            showAlert(response.msg, 'danger');
+                        }
+                    },
+                    error: function() {
+                        hideLoading();
+                        showAlert('文件上传失败', 'danger');
+                    }
+                });
+            }
+            
+            // 显示替换文件区域
+            window.showReplaceFileArea = function() {
+                $('.existing-file').hide();
+                $('#fileUploadArea').show();
+                fileReplaced = true;
+            }
+            
+            // 显示加载遮罩
+            function showLoading() {
+                $('#loadingOverlay').show();
+            }
+            
+            // 隐藏加载遮罩
+            function hideLoading() {
+                $('#loadingOverlay').hide();
+            }
+            
+            // 显示提示信息
+            function showAlert(message, type) {
+                const alertClass = type === 'success' ? 'alert-success' : 
+                                   type === 'error' ? 'alert-danger' : 
+                                   type === 'warning' ? 'alert-warning' : 'alert-info';
+                
+                const alert = `
+                    <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+                
+                $('.card-header').after(alert);
+                
+                setTimeout(function() {
+                    $('.alert').alert('close');
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
