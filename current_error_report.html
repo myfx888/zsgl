@@ -1,0 +1,675 @@
+<h1>当前错误调试报告</h1><p>调试时间: 2025-10-16 16:37:55</p><hr><h2>调试页面: /certificate (证书列表页面)</h2><p>返回代码: 0</p><p>输出内容:</p><pre style='background-color: #f5f5f5; padding: 10px; border: 1px solid #ccc;'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;证书管理 - 船舶证书管理系统&lt;/title&gt;
+    &lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+    &lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css&quot; rel=&quot;stylesheet&quot;&gt;
+    &lt;style&gt;
+        body {
+            background-color: #f8f9fc;
+            min-height: 100vh;
+        }
+        .navbar {
+            background-color: #4e73df;
+        }
+        .main-container {
+            padding: 2rem;
+        }
+        .card {
+            border-radius: 0.35rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+            border: none;
+            margin-bottom: 1.5rem;
+        }
+        .card-header {
+            background-color: #f8f9fc;
+            border-bottom: 1px solid #e3e6f0;
+            font-weight: 600;
+        }
+        .form-control:focus {
+            border-color: #4e73df;
+            box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+        }
+        .btn-primary {
+            background-color: #4e73df;
+            border-color: #4e73df;
+        }
+        .btn-primary:hover {
+            background-color: #2e59d9;
+            border-color: #2653d4;
+        }
+        .table th {
+            border-top: none;
+            font-weight: 600;
+            color: #5a5c69;
+        }
+        .badge {
+            font-size: 0.75rem;
+        }
+        .alert {
+            border-radius: 0.35rem;
+        }
+        .status-badge {
+            min-width: 60px;
+        }
+        .expiring-soon {
+            background-color: #f6c23e !important;
+        }
+        .expired {
+            background-color: #e74a3b !important;
+        }
+        .quick-filter {
+            margin-bottom: 1rem;
+        }
+        .quick-filter .btn {
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- 导航栏 --&gt;
+    &lt;nav class=&quot;navbar navbar-expand-lg navbar-dark&quot;&gt;
+        &lt;div class=&quot;container-fluid&quot;&gt;
+            &lt;a class=&quot;navbar-brand&quot; href=&quot;/&quot;&gt;
+                &lt;i class=&quot;bi bi-shield-check me-2&quot;&gt;&lt;/i&gt;船舶证书管理系统
+            &lt;/a&gt;
+            &lt;button class=&quot;navbar-toggler&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot; data-bs-target=&quot;#navbarNav&quot;&gt;
+                &lt;span class=&quot;navbar-toggler-icon&quot;&gt;&lt;/span&gt;
+            &lt;/button&gt;
+            &lt;div class=&quot;collapse navbar-collapse&quot; id=&quot;navbarNav&quot;&gt;
+                &lt;ul class=&quot;navbar-nav me-auto&quot;&gt;
+                    &lt;li class=&quot;nav-item&quot;&gt;
+                        &lt;a class=&quot;nav-link&quot; href=&quot;/&quot;&gt;首页&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li class=&quot;nav-item&quot;&gt;
+                        &lt;a class=&quot;nav-link active&quot; href=&quot;/certificate/index&quot;&gt;证书管理&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li class=&quot;nav-item&quot;&gt;
+                        &lt;a class=&quot;nav-link&quot; href=&quot;/search/advanced&quot;&gt;高级搜索&lt;/a&gt;
+                    &lt;/li&gt;
+                                    &lt;/ul&gt;
+                &lt;ul class=&quot;navbar-nav&quot;&gt;
+                    &lt;li class=&quot;nav-item dropdown&quot;&gt;
+                        &lt;a class=&quot;nav-link dropdown-toggle&quot; href=&quot;#&quot; id=&quot;navbarDropdown&quot; role=&quot;button&quot; data-bs-toggle=&quot;dropdown&quot;&gt;
+                            &lt;i class=&quot;bi bi-person-circle me-1&quot;&gt;&lt;/i&gt; 用户                        &lt;/a&gt;
+                        &lt;ul class=&quot;dropdown-menu dropdown-menu-end&quot;&gt;
+                            &lt;li&gt;&lt;a class=&quot;dropdown-item&quot; href=&quot;/user/profile&quot;&gt;
+                                &lt;i class=&quot;bi bi-person me-2&quot;&gt;&lt;/i&gt;个人资料
+                            &lt;/a&gt;&lt;/li&gt;
+                            &lt;li&gt;&lt;a class=&quot;dropdown-item&quot; href=&quot;/auth/changePassword&quot;&gt;
+                                &lt;i class=&quot;bi bi-key me-2&quot;&gt;&lt;/i&gt;修改密码
+                            &lt;/a&gt;&lt;/li&gt;
+                            &lt;li&gt;&lt;hr class=&quot;dropdown-divider&quot;&gt;&lt;/li&gt;
+                            &lt;li&gt;&lt;a class=&quot;dropdown-item&quot; href=&quot;/auth/logout&quot;&gt;
+                                &lt;i class=&quot;bi bi-box-arrow-right me-2&quot;&gt;&lt;/i&gt;退出登录
+                            &lt;/a&gt;&lt;/li&gt;
+                        &lt;/ul&gt;
+                    &lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+    &lt;div class=&quot;container-fluid main-container&quot;&gt;
+        &lt;div class=&quot;d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom&quot;&gt;
+            &lt;h1 class=&quot;h2&quot;&gt;证书管理&lt;/h1&gt;
+            &lt;div class=&quot;btn-toolbar mb-2 mb-md-0&quot;&gt;
+                &lt;div class=&quot;btn-group me-2&quot;&gt;
+                    &lt;a href=&quot;/certificate/add&quot; class=&quot;btn btn-primary&quot;&gt;
+                        &lt;i class=&quot;bi bi-plus-circle me-1&quot;&gt;&lt;/i&gt;添加证书
+                    &lt;/a&gt;
+                    &lt;a href=&quot;/certificate/import&quot; class=&quot;btn btn-outline-secondary&quot;&gt;
+                        &lt;i class=&quot;bi bi-upload me-1&quot;&gt;&lt;/i&gt;批量导入
+                    &lt;/a&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;btn-group&quot;&gt;
+                    &lt;button type=&quot;button&quot; class=&quot;btn btn-sm btn-outline-secondary dropdown-toggle&quot; data-bs-toggle=&quot;dropdown&quot;&gt;
+                        &lt;i class=&quot;bi bi-download me-1&quot;&gt;&lt;/i&gt; 导出
+                    &lt;/button&gt;
+                    &lt;ul class=&quot;dropdown-menu&quot;&gt;
+                        &lt;li&gt;&lt;a class=&quot;dropdown-item&quot; href=&quot;/search/export?format=xlsx&quot;&gt;导出为Excel&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a class=&quot;dropdown-item&quot; href=&quot;/search/export?format=csv&quot;&gt;导出为CSV&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a class=&quot;dropdown-item&quot; href=&quot;/search/export?format=pdf&quot;&gt;导出为PDF&lt;/a&gt;&lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/div&gt;
+                &lt;button type=&quot;button&quot; class=&quot;btn btn-sm btn-outline-secondary&quot; onclick=&quot;refreshTable()&quot;&gt;
+                    &lt;i class=&quot;bi bi-arrow-clockwise me-1&quot;&gt;&lt;/i&gt;刷新
+                &lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 快速筛选 --&gt;
+        &lt;div class=&quot;quick-filter&quot;&gt;
+            &lt;button type=&quot;button&quot; class=&quot;btn btn-outline-info btn-sm&quot; onclick=&quot;quickFilter('')&quot;&gt;
+                全部证书
+            &lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;btn btn-outline-warning btn-sm&quot; onclick=&quot;quickFilter('expiring_soon')&quot;&gt;
+                即将到期
+            &lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;btn btn-outline-danger btn-sm&quot; onclick=&quot;quickFilter('expired')&quot;&gt;
+                已过期
+            &lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;btn btn-outline-secondary btn-sm&quot; onclick=&quot;quickFilter('valid')&quot;&gt;
+                有效证书
+            &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 搜索表单 --&gt;
+        &lt;div class=&quot;card&quot;&gt;
+            &lt;div class=&quot;card-header&quot;&gt;
+                &lt;i class=&quot;bi bi-search me-1&quot;&gt;&lt;/i&gt;搜索证书
+            &lt;/div&gt;
+            &lt;div class=&quot;card-body&quot;&gt;
+                &lt;form id=&quot;searchForm&quot;&gt;
+                    &lt;div class=&quot;row g-3&quot;&gt;
+                        &lt;div class=&quot;col-md-3&quot;&gt;
+                            &lt;label for=&quot;keyword&quot; class=&quot;form-label&quot;&gt;关键词&lt;/label&gt;
+                            &lt;input type=&quot;text&quot; class=&quot;form-control&quot; id=&quot;keyword&quot; name=&quot;keyword&quot; placeholder=&quot;证书名称或编号&quot;&gt;
+                        &lt;/div&gt;
+                        &lt;div class=&quot;col-md-2&quot;&gt;
+                            &lt;label for=&quot;certificate_type&quot; class=&quot;form-label&quot;&gt;证书类型&lt;/label&gt;
+                            &lt;select class=&quot;form-select&quot; id=&quot;certificate_type&quot; name=&quot;certificate_type&quot;&gt;
+                                &lt;option value=&quot;&quot;&gt;所有类型&lt;/option&gt;
+                                                                &lt;option value=&quot;船员适任证书&quot;&gt;船员适任证书&lt;/option&gt;
+                                                                &lt;option value=&quot;船舶安全证书&quot;&gt;船舶安全证书&lt;/option&gt;
+                                                                &lt;option value=&quot;船舶检验证书&quot;&gt;船舶检验证书&lt;/option&gt;
+                                                            &lt;/select&gt;
+                        &lt;/div&gt;
+                        &lt;div class=&quot;col-md-2&quot;&gt;
+                            &lt;label for=&quot;ship_id&quot; class=&quot;form-label&quot;&gt;船舶&lt;/label&gt;
+                            &lt;select class=&quot;form-select&quot; id=&quot;ship_id&quot; name=&quot;ship_id&quot;&gt;
+                                &lt;option value=&quot;&quot;&gt;所有船舶&lt;/option&gt;
+                                                                &lt;option value=&quot;2&quot;&gt;海鸥号&lt;/option&gt;
+                                                                &lt;option value=&quot;3&quot;&gt;蓝鲸号&lt;/option&gt;
+                                                                &lt;option value=&quot;1&quot;&gt;远洋号&lt;/option&gt;
+                                                            &lt;/select&gt;
+                        &lt;/div&gt;
+                        &lt;div class=&quot;col-md-2&quot;&gt;
+                            &lt;label for=&quot;status&quot; class=&quot;form-label&quot;&gt;状态&lt;/label&gt;
+                            &lt;select class=&quot;form-select&quot; id=&quot;status&quot; name=&quot;status&quot;&gt;
+                                &lt;option value=&quot;&quot;&gt;所有状态&lt;/option&gt;
+                                &lt;option value=&quot;1&quot;&gt;有效&lt;/option&gt;
+                                &lt;option value=&quot;2&quot;&gt;已过期&lt;/option&gt;
+                                &lt;option value=&quot;3&quot;&gt;已归档&lt;/option&gt;
+                            &lt;/select&gt;
+                        &lt;/div&gt;
+                        &lt;div class=&quot;col-md-3 d-flex align-items-end&quot;&gt;
+                            &lt;button type=&quot;submit&quot; class=&quot;btn btn-primary me-2&quot;&gt;
+                                &lt;i class=&quot;bi bi-search me-1&quot;&gt;&lt;/i&gt;搜索
+                            &lt;/button&gt;
+                            &lt;button type=&quot;button&quot; class=&quot;btn btn-outline-secondary&quot; onclick=&quot;resetSearch()&quot;&gt;
+                                &lt;i class=&quot;bi bi-arrow-clockwise me-1&quot;&gt;&lt;/i&gt;重置
+                            &lt;/button&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/form&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 证书列表 --&gt;
+        &lt;div class=&quot;card&quot;&gt;
+            &lt;div class=&quot;card-header&quot;&gt;
+                &lt;i class=&quot;bi bi-file-earmark-text me-1&quot;&gt;&lt;/i&gt;证书列表
+            &lt;/div&gt;
+            &lt;div class=&quot;card-body&quot;&gt;
+                &lt;div class=&quot;table-responsive&quot;&gt;
+                    &lt;table class=&quot;table table-hover&quot;&gt;
+                        &lt;thead&gt;
+                            &lt;tr&gt;
+                                &lt;th&gt;证书名称&lt;/th&gt;
+                                &lt;th&gt;证书编号&lt;/th&gt;
+                                &lt;th&gt;证书类型&lt;/th&gt;
+                                &lt;th&gt;船舶&lt;/th&gt;
+                                &lt;th&gt;到期日期&lt;/th&gt;
+                                &lt;th&gt;状态&lt;/th&gt;
+                                &lt;th&gt;操作&lt;/th&gt;
+                            &lt;/tr&gt;
+                        &lt;/thead&gt;
+                        &lt;tbody id=&quot;certificateList&quot;&gt;
+                            &lt;!-- 证书列表将通过JavaScript加载 --&gt;
+                        &lt;/tbody&gt;
+                    &lt;/table&gt;
+                &lt;/div&gt;
+
+                &lt;!-- 分页 --&gt;
+                &lt;nav aria-label=&quot;Page navigation&quot; class=&quot;mt-3&quot;&gt;
+                    &lt;ul class=&quot;pagination justify-content-center&quot; id=&quot;pagination&quot;&gt;
+                        &lt;!-- 分页将通过JavaScript生成 --&gt;
+                    &lt;/ul&gt;
+                &lt;/nav&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- 删除确认模态框 --&gt;
+    &lt;div class=&quot;modal fade&quot; id=&quot;deleteModal&quot; tabindex=&quot;-1&quot;&gt;
+        &lt;div class=&quot;modal-dialog&quot;&gt;
+            &lt;div class=&quot;modal-content&quot;&gt;
+                &lt;div class=&quot;modal-header&quot;&gt;
+                    &lt;h5 class=&quot;modal-title&quot;&gt;确认删除&lt;/h5&gt;
+                    &lt;button type=&quot;button&quot; class=&quot;btn-close&quot; data-bs-dismiss=&quot;modal&quot;&gt;&lt;/button&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;modal-body&quot;&gt;
+                    &lt;p&gt;确定要删除证书 &lt;strong id=&quot;deleteCertificateName&quot;&gt;&lt;/strong&gt; 吗？&lt;/p&gt;
+                    &lt;p class=&quot;text-danger&quot;&gt;此操作不可恢复！&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;modal-footer&quot;&gt;
+                    &lt;button type=&quot;button&quot; class=&quot;btn btn-secondary&quot; data-bs-dismiss=&quot;modal&quot;&gt;取消&lt;/button&gt;
+                    &lt;button type=&quot;button&quot; class=&quot;btn btn-danger&quot; id=&quot;confirmDelete&quot;&gt;删除&lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        let currentPage = 1;
+        let deleteCertificateId = null;
+
+        $(document).ready(function() {
+            // 加载证书列表
+            loadCertificateList();
+
+            // 搜索表单提交
+            $('#searchForm').on('submit', function(e) {
+                e.preventDefault();
+                currentPage = 1;
+                loadCertificateList();
+            });
+
+            // 确认删除
+            $('#confirmDelete').on('click', function() {
+                if (deleteCertificateId) {
+                    deleteCertificate(deleteCertificateId);
+                    $('#deleteModal').modal('hide');
+                }
+            });
+        });
+
+        // 加载证书列表
+        function loadCertificateList() {
+            const params = {
+                page: currentPage,
+                limit: 10,
+                keyword: $('#keyword').val(),
+                certificate_type: $('#certificate_type').val(),
+                ship_id: $('#ship_id').val(),
+                status: $('#status').val()
+            };
+
+            $.ajax({
+                url: '/certificate/getCertificateList',
+                type: 'GET',
+                data: params,
+                dataType: 'json',
+                success: function(response) {
+                    if (response.code === 200) {
+                        renderCertificateList(response.data);
+                    } else {
+                        showAlert(response.msg, 'danger');
+                    }
+                },
+                error: function() {
+                    showAlert('获取证书列表失败', 'danger');
+                }
+            });
+        }
+
+        // 渲染证书列表
+        function renderCertificateList(data) {
+            const certificateList = $('#certificateList');
+            certificateList.html('');
+
+            if (data.list.length === 0) {
+                certificateList.html('&lt;tr&gt;&lt;td colspan=&quot;7&quot; class=&quot;text-center&quot;&gt;没有找到匹配的证书&lt;/td&gt;&lt;/tr&gt;');
+            } else {
+                data.list.forEach(certificate =&gt; {
+                    let statusBadge = '';
+                    let statusClass = '';
+
+                    if (certificate.status == 1) {
+                        statusBadge = '&lt;span class=&quot;badge bg-success status-badge&quot;&gt;有效&lt;/span&gt;';
+                        if (certificate.is_expiring_soon) {
+                            statusBadge = '&lt;span class=&quot;badge bg-warning status-badge expiring-soon&quot;&gt;即将到期&lt;/span&gt;';
+                        }
+                    } else if (certificate.status == 2) {
+                        statusBadge = '&lt;span class=&quot;badge bg-danger status-badge expired&quot;&gt;已过期&lt;/span&gt;';
+                    } else {
+                        statusBadge = '&lt;span class=&quot;badge bg-secondary status-badge&quot;&gt;已归档&lt;/span&gt;';
+                    }
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        &lt;td&gt;
+                            &lt;a href=&quot;/certificate/detail/${certificate.id}&quot; class=&quot;text-decoration-none&quot;&gt;
+                                ${certificate.certificate_name}
+                            &lt;/a&gt;
+                        &lt;/td&gt;
+                        &lt;td&gt;${certificate.certificate_no}&lt;/td&gt;
+                        &lt;td&gt;${certificate.certificate_type}&lt;/td&gt;
+                        &lt;td&gt;${certificate.ship ? certificate.ship.ship_name : '-'}&lt;/td&gt;
+                        &lt;td&gt;${certificate.expire_date || '-'}&lt;/td&gt;
+                        &lt;td&gt;${statusBadge}&lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;div class=&quot;btn-group&quot;&gt;
+                                &lt;a href=&quot;/certificate/detail/${certificate.id}&quot; class=&quot;btn btn-sm btn-outline-info&quot;&gt;详情&lt;/a&gt;
+                                &lt;a href=&quot;/certificate/edit/${certificate.id}&quot; class=&quot;btn btn-sm btn-outline-warning&quot;&gt;编辑&lt;/a&gt;
+                                ${certificate.certificate_file ? `&lt;a href=&quot;/certificate/download/${certificate.id}&quot; class=&quot;btn btn-sm btn-outline-success&quot; title=&quot;下载文件&quot;&gt;&lt;i class=&quot;bi bi-download&quot;&gt;&lt;/i&gt;&lt;/a&gt;` : ''}
+                                &lt;button type=&quot;button&quot; class=&quot;btn btn-sm btn-outline-danger&quot; onclick=&quot;showDeleteModal(${certificate.id}, '${certificate.certificate_name}')&quot;&gt;删除&lt;/button&gt;
+                            &lt;/div&gt;
+                        &lt;/td&gt;
+                    `;
+                    certificateList.appendChild(tr);
+                });
+            }
+
+            // 渲染分页
+            renderPagination(data.total, data.page, data.limit);
+        }
+
+        // 渲染分页
+        function renderPagination(total, page, limit) {
+            const pagination = $('#pagination');
+            pagination.html('');
+
+            const totalPages = Math.ceil(total / limit);
+
+            // 上一页
+            const prevLi = document.createElement('li');
+            prevLi.className = `page-item ${page &lt;= 1 ? 'disabled' : ''}`;
+            prevLi.innerHTML = `&lt;a class=&quot;page-link&quot; href=&quot;#&quot; onclick=&quot;changePage(${page - 1})&quot;&gt;上一页&lt;/a&gt;`;
+            pagination.appendChild(prevLi);
+
+            // 页码
+            for (let i = 1; i &lt;= totalPages; i++) {
+                const li = document.createElement('li');
+                li.className = `page-item ${i === page ? 'active' : ''}`;
+                li.innerHTML = `&lt;a class=&quot;page-link&quot; href=&quot;#&quot; onclick=&quot;changePage(${i})&quot;&gt;${i}&lt;/a&gt;`;
+                pagination.appendChild(li);
+            }
+
+            // 下一页
+            const nextLi = document.createElement('li');
+            nextLi.className = `page-item ${page &gt;= totalPages ? 'disabled' : ''}`;
+            nextLi.innerHTML = `&lt;a class=&quot;page-link&quot; href=&quot;#&quot; onclick=&quot;changePage(${page + 1})&quot;&gt;下一页&lt;/a&gt;`;
+            pagination.appendChild(nextLi);
+        }
+
+        // 切换页面
+        function changePage(page) {
+            currentPage = page;
+            loadCertificateList();
+        }
+
+        // 快速筛选
+        function quickFilter(type) {
+            // 重置表单
+            $('#searchForm')[0].reset();
+
+            // 设置筛选条件
+            if (type === 'expiring_soon') {
+                $('#searchForm').append('&lt;input type=&quot;hidden&quot; name=&quot;expiring_soon&quot; value=&quot;1&quot;&gt;');
+            } else if (type === 'expired') {
+                $('#searchForm').append('&lt;input type=&quot;hidden&quot; name=&quot;expired&quot; value=&quot;1&quot;&gt;');
+            } else if (type === 'valid') {
+                $('#status').val('1');
+            }
+
+            currentPage = 1;
+            loadCertificateList();
+        }
+
+        // 显示删除确认模态框
+        function showDeleteModal(certificateId, certificateName) {
+            deleteCertificateId = certificateId;
+            $('#deleteCertificateName').text(certificateName);
+            $('#deleteModal').modal('show');
+        }
+
+        // 删除证书
+        function deleteCertificate(certificateId) {
+            $.ajax({
+                url: '/certificate/delete/' + certificateId,
+                type: 'DELETE',
+                dataType: 'json',
+                success: function(response) {
+                    if (response.code === 200) {
+                        showAlert(response.msg, 'success');
+                        loadCertificateList();
+                    } else {
+                        showAlert(response.msg, 'danger');
+                    }
+                },
+                error: function() {
+                    showAlert('删除失败', 'danger');
+                }
+            });
+        }
+
+        // 重置搜索
+        function resetSearch() {
+            $('#searchForm')[0].reset();
+            currentPage = 1;
+            loadCertificateList();
+        }
+
+        // 刷新表格
+        function refreshTable() {
+            loadCertificateList();
+        }
+
+        // 显示提示信息
+        function showAlert(message, type) {
+            const alertClass = type === 'success' ? 'alert-success' :
+                               type === 'error' ? 'alert-danger' :
+                               type === 'warning' ? 'alert-warning' : 'alert-info';
+
+            const alert = `
+                &lt;div class=&quot;alert ${alertClass} alert-dismissible fade show&quot; role=&quot;alert&quot;&gt;
+                    ${message}
+                    &lt;button type=&quot;button&quot; class=&quot;btn-close&quot; data-bs-dismiss=&quot;alert&quot;&gt;&lt;/button&gt;
+                &lt;/div&gt;
+            `;
+
+            $('.main-container h1').after(alert);
+
+            setTimeout(function() {
+                $('.alert').alert('close');
+            }, 3000);
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><hr><h2>调试页面: /certificate/detail (证书详情页面)</h2><p>返回代码: 0</p><p>输出内容:</p><pre style='background-color: #f5f5f5; padding: 10px; border: 1px solid #ccc;'>PHP Warning:  file_get_contents(http://localhost:8080/certificate/detail): failed to open stream: HTTP request failed! HTTP/1.0 500 Internal Server Error
+ in C:\Users\fuxu\AppData\Local\Temp\debBECE.tmp on line 8
+
+Warning: file_get_contents(http://localhost:8080/certificate/detail): failed to open stream: HTTP request failed! HTTP/1.0 500 Internal Server Error
+ in C:\Users\fuxu\AppData\Local\Temp\debBECE.tmp on line 8
+错误: file_get_contents(http://localhost:8080/certificate/detail): failed to open stream: HTTP request failed! HTTP/1.0 500 Internal Server Error
+</pre><hr><h2>调试页面: /certificate/edit (证书编辑页面)</h2><p>返回代码: 0</p><p>输出内容:</p><pre style='background-color: #f5f5f5; padding: 10px; border: 1px solid #ccc;'>PHP Warning:  file_get_contents(http://localhost:8080/certificate/edit): failed to open stream: HTTP request failed! HTTP/1.0 500 Internal Server Error
+ in C:\Users\fuxu\AppData\Local\Temp\debBF2D.tmp on line 8
+
+Warning: file_get_contents(http://localhost:8080/certificate/edit): failed to open stream: HTTP request failed! HTTP/1.0 500 Internal Server Error
+ in C:\Users\fuxu\AppData\Local\Temp\debBF2D.tmp on line 8
+错误: file_get_contents(http://localhost:8080/certificate/edit): failed to open stream: HTTP request failed! HTTP/1.0 500 Internal Server Error
+</pre><hr><h2>调试页面: /user (用户页面)</h2><p>返回代码: 0</p><p>输出内容:</p><pre style='background-color: #f5f5f5; padding: 10px; border: 1px solid #ccc;'>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;船舶证书管理系统&lt;/title&gt;
+    &lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+    &lt;style&gt;
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        .feature-card {
+            transition: transform 0.3s;
+            height: 100%;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- 导航栏 --&gt;
+    &lt;nav class=&quot;navbar navbar-expand-lg navbar-dark bg-primary&quot;&gt;
+        &lt;div class=&quot;container&quot;&gt;
+            &lt;a class=&quot;navbar-brand&quot; href=&quot;#&quot;&gt;
+                &lt;i class=&quot;bi bi-shield-check me-2&quot;&gt;&lt;/i&gt;船舶证书管理系统
+            &lt;/a&gt;
+            &lt;button class=&quot;navbar-toggler&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot; data-bs-target=&quot;#navbarNav&quot;&gt;
+                &lt;span class=&quot;navbar-toggler-icon&quot;&gt;&lt;/span&gt;
+            &lt;/button&gt;
+            &lt;div class=&quot;collapse navbar-collapse&quot; id=&quot;navbarNav&quot;&gt;
+                &lt;ul class=&quot;navbar-nav ms-auto&quot;&gt;
+                    &lt;li class=&quot;nav-item&quot;&gt;
+                        &lt;a class=&quot;nav-link active&quot; href=&quot;#&quot;&gt;首页&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li class=&quot;nav-item&quot;&gt;
+                        &lt;a class=&quot;nav-link&quot; href=&quot;/auth/login&quot;&gt;登录&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li class=&quot;nav-item&quot;&gt;
+                        &lt;a class=&quot;nav-link&quot; href=&quot;/auth/register&quot;&gt;注册&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li class=&quot;nav-item&quot;&gt;
+                        &lt;a class=&quot;nav-link&quot; href=&quot;/verification&quot;&gt;证书验证&lt;/a&gt;
+                    &lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+    &lt;!-- 英雄区域 --&gt;
+    &lt;section class=&quot;hero-section text-center&quot;&gt;
+        &lt;div class=&quot;container&quot;&gt;
+            &lt;h1 class=&quot;display-4 fw-bold mb-4&quot;&gt;船舶证书管理系统&lt;/h1&gt;
+            &lt;p class=&quot;lead mb-5&quot;&gt;高效、安全、便捷的船舶证书管理解决方案&lt;/p&gt;
+            &lt;div class=&quot;d-flex justify-content-center&quot;&gt;
+                &lt;a href=&quot;/auth/login&quot; class=&quot;btn btn-light btn-lg me-3&quot;&gt;
+                    &lt;i class=&quot;bi bi-box-arrow-in-right me-2&quot;&gt;&lt;/i&gt;立即登录
+                &lt;/a&gt;
+                &lt;a href=&quot;/verification&quot; class=&quot;btn btn-outline-light btn-lg&quot;&gt;
+                    &lt;i class=&quot;bi bi-search me-2&quot;&gt;&lt;/i&gt;验证证书
+                &lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- 功能特性 --&gt;
+    &lt;section class=&quot;py-5&quot;&gt;
+        &lt;div class=&quot;container&quot;&gt;
+            &lt;div class=&quot;row text-center mb-5&quot;&gt;
+                &lt;div class=&quot;col&quot;&gt;
+                    &lt;h2 class=&quot;fw-bold&quot;&gt;系统功能&lt;/h2&gt;
+                    &lt;p class=&quot;text-muted&quot;&gt;全面的证书管理功能，满足您的各种需求&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;row g-4&quot;&gt;
+                &lt;div class=&quot;col-md-4&quot;&gt;
+                    &lt;div class=&quot;card feature-card shadow-sm h-100&quot;&gt;
+                        &lt;div class=&quot;card-body text-center p-4&quot;&gt;
+                            &lt;div class=&quot;feature-icon text-primary mb-3&quot;&gt;
+                                &lt;i class=&quot;bi bi-file-earmark-text&quot; style=&quot;font-size: 3rem;&quot;&gt;&lt;/i&gt;
+                            &lt;/div&gt;
+                            &lt;h5 class=&quot;card-title&quot;&gt;证书管理&lt;/h5&gt;
+                            &lt;p class=&quot;card-text&quot;&gt;完整的证书信息管理，包括添加、编辑、删除和查询功能&lt;/p&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;col-md-4&quot;&gt;
+                    &lt;div class=&quot;card feature-card shadow-sm h-100&quot;&gt;
+                        &lt;div class=&quot;card-body text-center p-4&quot;&gt;
+                            &lt;div class=&quot;feature-icon text-success mb-3&quot;&gt;
+                                &lt;i class=&quot;bi bi-upload&quot; style=&quot;font-size: 3rem;&quot;&gt;&lt;/i&gt;
+                            &lt;/div&gt;
+                            &lt;h5 class=&quot;card-title&quot;&gt;文件上传&lt;/h5&gt;
+                            &lt;p class=&quot;card-text&quot;&gt;支持证书文件上传，批量导入证书信息，提高工作效率&lt;/p&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;col-md-4&quot;&gt;
+                    &lt;div class=&quot;card feature-card shadow-sm h-100&quot;&gt;
+                        &lt;div class=&quot;card-body text-center p-4&quot;&gt;
+                            &lt;div class=&quot;feature-icon text-info mb-3&quot;&gt;
+                                &lt;i class=&quot;bi bi-search&quot; style=&quot;font-size: 3rem;&quot;&gt;&lt;/i&gt;
+                            &lt;/div&gt;
+                            &lt;h5 class=&quot;card-title&quot;&gt;高级搜索&lt;/h5&gt;
+                            &lt;p class=&quot;card-text&quot;&gt;多条件组合搜索，快速定位所需证书信息&lt;/p&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;col-md-4&quot;&gt;
+                    &lt;div class=&quot;card feature-card shadow-sm h-100&quot;&gt;
+                        &lt;div class=&quot;card-body text-center p-4&quot;&gt;
+                            &lt;div class=&quot;feature-icon text-warning mb-3&quot;&gt;
+                                &lt;i class=&quot;bi bi-bell&quot; style=&quot;font-size: 3rem;&quot;&gt;&lt;/i&gt;
+                            &lt;/div&gt;
+                            &lt;h5 class=&quot;card-title&quot;&gt;到期提醒&lt;/h5&gt;
+                            &lt;p class=&quot;card-text&quot;&gt;自动检测即将到期的证书，及时发送提醒通知&lt;/p&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;col-md-4&quot;&gt;
+                    &lt;div class=&quot;card feature-card shadow-sm h-100&quot;&gt;
+                        &lt;div class=&quot;card-body text-center p-4&quot;&gt;
+                            &lt;div class=&quot;feature-icon text-danger mb-3&quot;&gt;
+                                &lt;i class=&quot;bi bi-graph-up&quot; style=&quot;font-size: 3rem;&quot;&gt;&lt;/i&gt;
+                            &lt;/div&gt;
+                            &lt;h5 class=&quot;card-title&quot;&gt;统计报表&lt;/h5&gt;
+                            &lt;p class=&quot;card-text&quot;&gt;丰富的统计图表，直观展示证书数据分布&lt;/p&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;col-md-4&quot;&gt;
+                    &lt;div class=&quot;card feature-card shadow-sm h-100&quot;&gt;
+                        &lt;div class=&quot;card-body text-center p-4&quot;&gt;
+                            &lt;div class=&quot;feature-icon text-secondary mb-3&quot;&gt;
+                                &lt;i class=&quot;bi bi-shield-check&quot; style=&quot;font-size: 3rem;&quot;&gt;&lt;/i&gt;
+                            &lt;/div&gt;
+                            &lt;h5 class=&quot;card-title&quot;&gt;证书验证&lt;/h5&gt;
+                            &lt;p class=&quot;card-text&quot;&gt;独立的证书验证功能，支持多语言国际化&lt;/p&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- 页脚 --&gt;
+    &lt;footer class=&quot;bg-light py-4 mt-5&quot;&gt;
+        &lt;div class=&quot;container text-center&quot;&gt;
+            &lt;p class=&quot;mb-0 text-muted&quot;&gt;&amp;copy; 2023 船舶证书管理系统 v1.0.0&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><hr><h2>检查控制器文件</h2><h3>检查控制器: Certificate.php</h3><p style='color: green;'>✓ 文件存在</p><pre style='background-color: #f5f5f5; padding: 10px; border: 1px solid #ccc;'>&lt;?php
+declare (strict_types = 1);
+
+namespace app\controller;
+
+// 证书控制器继承文件
+class Certificate extends CertificateController
+{
+    // 继承所有父类方法，无需重写
+}
+</pre><h3>检查控制器: User.php</h3><p style='color: green;'>✓ 文件存在</p><pre style='background-color: #f5f5f5; padding: 10px; border: 1px solid #ccc;'>&lt;?php
+declare (strict_types = 1);
+
+namespace app\controller;
+
+// 用户控制器继承文件
+class User extends UserController
+{
+    // 继承所有父类方法，无需重写
+}
+</pre>

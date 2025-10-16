@@ -90,16 +90,16 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/search/advanced">高级搜索</a>
                     </li>
-                    {if \app\service\AdminService::isAdmin()}
+                    <?php if(\app\service\AdminService::isAdmin()): ?>
                     <li class="nav-item">
                         <a class="nav-link" href="/admin/dashboard">管理后台</a>
                     </li>
-                    {/if}
+                    <?php endif; ?>
                 </ul>
                 <ul class="navbar-nav">
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
-                            <i class="bi bi-person-circle me-1"></i> {:session('user.real_name')}
+                            <i class="bi bi-person-circle me-1"></i> <?php echo $_SESSION['user']['real_name'] ?? '用户'; ?>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li><a class="dropdown-item" href="/user/profile">
@@ -179,18 +179,18 @@
                             <label for="certificate_type" class="form-label">证书类型</label>
                             <select class="form-select" id="certificate_type" name="certificate_type">
                                 <option value="">所有类型</option>
-                                {foreach $certificateTypes as $type}
-                                <option value="{$type}">{$type}</option>
-                                {/foreach}
+                                <?php foreach($certificateTypes ?? [] as $type): ?>
+                                <option value="<?php echo $type; ?>"><?php echo $type; ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
                         <div class="col-md-2">
                             <label for="ship_id" class="form-label">船舶</label>
                             <select class="form-select" id="ship_id" name="ship_id">
                                 <option value="">所有船舶</option>
-                                {foreach $ships as $ship}
-                                <option value="{$ship.id}">{$ship.ship_name}</option>
-                                {/foreach}
+                                <?php foreach($ships ?? [] as $ship): ?>
+                                <option value="<?php echo $ship['id']; ?>"><?php echo $ship['ship_name']; ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
                         <div class="col-md-2">

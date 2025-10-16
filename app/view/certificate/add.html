@@ -235,15 +235,61 @@
             let uploadedFile = null;
             
             // 文件上传区域点击
-            $('#fileUploadArea').on('click', function() {
-                $('#certificate_file').click();
+            $('#fileUploadArea').on('click', function(e) {
+                e.preventDefault();
+                console.log('文件上传区域被点击');
+                
+                // 添加调试日志
+                console.log('触发文件输入点击');
+                
+                // 尝试多种方法触发文件选择
+                const fileInput = $('#certificate_file')[0];
+                if (fileInput) {
+                    console.log('文件输入元素存在');
+                    
+                    // 方法1: 直接调用click()
+                    try {
+                        fileInput.click();
+                        console.log('方法1: 直接click()调用成功');
+                    } catch (err) {
+                        console.error('方法1失败:', err);
+                        
+                        // 方法2: 创建临时点击事件
+                        try {
+                            const clickEvent = new MouseEvent('click', {
+                                'view': window,
+                                'bubbles': true,
+                                'cancelable': true
+                            });
+                            fileInput.dispatchEvent(clickEvent);
+                            console.log('方法2: dispatchEvent调用成功');
+                        } catch (err2) {
+                            console.error('方法2失败:', err2);
+                            
+                            // 方法3: jQuery触发
+                            try {
+                                $('#certificate_file').trigger('click');
+                                console.log('方法3: jQuery trigger调用成功');
+                            } catch (err3) {
+                                console.error('方法3失败:', err3);
+                                alert('无法打开文件选择对话框，请尝试拖拽上传文件');
+                            }
+                        }
+                    }
+                } else {
+                    console.error('文件输入元素不存在');
+                }
             });
             
             // 文件选择
             $('#certificate_file').on('change', function() {
+                console.log('文件输入发生变化');
                 const file = this.files[0];
                 if (file) {
+                    console.log('选择了文件:', file.name, '大小:', file.size, '类型:', file.type);
                     uploadFile(file);
+                } else {
+                    console.log('没有选择文件');
                 }
             });
             

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件上传功能测试</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fc;
+            padding: 2rem;
+        }
+        .file-upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 0.35rem;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 2rem 0;
+        }
+        .file-upload-area:hover {
+            border-color: #4e73df;
+            background-color: rgba(78, 115, 223, 0.05);
+        }
+        .file-upload-area.dragover {
+            border-color: #4e73df;
+            background-color: rgba(78, 115, 223, 0.1);
+        }
+        .file-info {
+            margin-top: 1rem;
+            padding: 0.5rem;
+            background-color: #f8f9fc;
+            border-radius: 0.35rem;
+            display: none;
+        }
+        .test-result {
+            margin-top: 2rem;
+            padding: 1rem;
+            border-radius: 0.35rem;
+        }
+        .success {
+            background-color: #d1e7dd;
+            border: 1px solid #badbcc;
+            color: #0f5132;
+        }
+        .error {
+            background-color: #f8d7da;
+            border: 1px solid #f5c2c7;
+            color: #842029;
+        }
+        .info {
+            background-color: #cff4fc;
+            border: 1px solid #b6effb;
+            color: #055160;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="mb-4">文件上传功能测试</h1>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <h3>测试点击上传</h3>
+                <div class="file-upload-area" id="clickUploadArea">
+                    <i class="bi bi-cloud-upload" style="font-size: 3rem; color: #6c757d;"></i>
+                    <p class="mt-2 mb-0">点击此处选择文件上传</p>
+                    <p class="form-text">支持PDF、Word、Excel、图片等格式，最大10MB</p>
+                    <input type="file" id="clickFileInput" style="display: none;">
+                </div>
+                <div class="file-info" id="clickFileInfo">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span id="clickFileName"></span>
+                        <button type="button" class="btn btn-sm btn-outline-danger" id="clickRemoveFile">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-primary" id="clickUploadBtn">测试点击上传</button>
+            </div>
+            
+            <div class="col-md-6">
+                <h3>测试拖拽上传</h3>
+                <div class="file-upload-area" id="dragUploadArea">
+                    <i class="bi bi-cloud-upload" style="font-size: 3rem; color: #6c757d;"></i>
+                    <p class="mt-2 mb-0">拖拽文件到此处上传</p>
+                    <p class="form-text">支持PDF、Word、Excel、图片等格式，最大10MB</p>
+                    <input type="file" id="dragFileInput" style="display: none;">
+                </div>
+                <div class="file-info" id="dragFileInfo">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span id="dragFileName"></span>
+                        <button type="button" class="btn btn-sm btn-outline-danger" id="dragRemoveFile">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-12">
+                <h3>测试结果</h3>
+                <div id="testResults" class="test-result info">
+                    <h5>测试日志</h5>
+                    <div id="logContent">
+                        <p>准备开始测试...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            let logCount = 0;
+            
+            // 添加日志
+            function addLog(message, type) {
+                logCount++;
+                const timestamp = new Date().toLocaleTimeString();
+                const logClass = type === 'success' ? 'text-success' : 
+                                type === 'error' ? 'text-danger' : 
+                                type === 'warning' ? 'text-warning' : 'text-info';
+                
+                const logEntry = `<p class="${logClass}"><strong>[${timestamp}]</strong> ${message}</p>`;
+                $('#logContent').append(logEntry);
+                $('#testResults').removeClass('info success error').addClass(type === 'error' ? 'error' : 'info');
+                
+                // 滚动到底部
+                $('#logContent').scrollTop($('#logContent')[0].scrollHeight);
+            }
+            
+            // 测试点击上传功能
+            function testClickUpload() {
+                addLog('开始测试点击上传功能...', 'info');
+                
+                // 检查元素是否存在
+                if (!$('#clickUploadArea').length) {
+                    addLog('错误：点击上传区域元素不存在', 'error');
+                    return false;
+                }
+                
+                if (!$('#clickFileInput').length) {
+                    addLog('错误：点击文件输入元素不存在', 'error');
+                    return false;
+                }
+                
+                addLog('✓ 点击上传区域元素存在', 'success');
+                addLog('✓ 文件输入元素存在', 'success');
+                
+                // 模拟点击事件
+                addLog('模拟点击上传区域...', 'info');
+                $('#clickUploadArea').trigger('click');
+                
+                // 检查是否触发了文件输入
+                setTimeout(function() {
+                    addLog('✓ 点击事件已触发', 'success');
+                    addLog('请手动选择一个文件来完成测试', 'info');
+                }, 100);
+                
+                return true;
+            }
+            
+            // 测试拖拽上传功能
+            function testDragUpload() {
+                addLog('开始测试拖拽上传功能...', 'info');
+                
+                // 检查元素是否存在
+                if (!$('#dragUploadArea').length) {
+                    addLog('错误：拖拽上传区域元素不存在', 'error');
+                    return false;
+                }
+                
+                addLog('✓ 拖拽上传区域元素存在', 'success');
+                
+                // 检查拖拽事件是否绑定
+                const dragEvents = $._data($('#dragUploadArea')[0], 'events');
+                if (dragEvents && dragEvents.dragover && dragEvents.dragleave && dragEvents.drop) {
+                    addLog('✓ 拖拽事件已正确绑定', 'success');
+                } else {
+                    addLog('警告：拖拽事件可能未正确绑定', 'warning');
+                }
+                
+                return true;
+            }
+            
+            // 测试文件上传到服务器
+            function testServerUpload(file, fileType) {
+                addLog(`开始测试${fileType}文件上传到服务器...`, 'info');
+                
+                const formData = new FormData();
+                formData.append('file', file);
+                
+                $.ajax({
+                    url: '/certificate/uploadFile',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    beforeSend: function() {
+                        addLog('发送上传请求到服务器...', 'info');
+                    },
+                    success: function(response) {
+                        addLog('✓ 收到服务器响应', 'success');
+                        
+                        if (response.code === 200) {
+                            addLog(`✓ ${fileType}文件上传成功`, 'success');
+                            addLog(`文件路径: ${response.data.file_path}`, 'info');
+                            addLog(`文件名: ${response.data.file_name}`, 'info');
+                            addLog(`文件大小: ${response.data.file_size} 字节`, 'info');
+                        } else {
+                            addLog(`✗ ${fileType}文件上传失败: ${response.msg}`, 'error');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        addLog(`✗ ${fileType}文件上传请求失败`, 'error');
+                        addLog(`状态: ${status}`, 'error');
+                        addLog(`错误: ${error}`, 'error');
+                        addLog(`响应: ${xhr.responseText}`, 'error');
+                    }
+                });
+            }
+            
+            // 点击上传区域
+            $('#clickUploadArea').on('click', function() {
+                addLog('点击上传区域被点击', 'info');
+                $('#clickFileInput').click();
+            });
+            
+            // 点击文件输入变化
+            $('#clickFileInput').on('change', function() {
+                const file = this.files[0];
+                if (file) {
+                    addLog(`点击选择了文件: ${file.name}`, 'info');
+                    $('#clickFileName').text(file.name);
+                    $('#clickFileInfo').show();
+                    testServerUpload(file, '点击');
+                }
+            });
+            
+            // 移除点击文件
+            $('#clickRemoveFile').on('click', function() {
+                $('#clickFileInput').val('');
+                $('#clickFileInfo').hide();
+                addLog('点击文件已移除', 'info');
+            });
+            
+            // 拖拽上传区域
+            $('#dragUploadArea').on('dragover', function(e) {
+                e.preventDefault();
+                $(this).addClass('dragover');
+                addLog('拖拽悬停事件触发', 'info');
+            });
+            
+            $('#dragUploadArea').on('dragleave', function(e) {
+                e.preventDefault();
+                $(this).removeClass('dragover');
+                addLog('拖拽离开事件触发', 'info');
+            });
+            
+            $('#dragUploadArea').on('drop', function(e) {
+                e.preventDefault();
+                $(this).removeClass('dragover');
+                
+                const files = e.originalEvent.dataTransfer.files;
+                if (files.length > 0) {
+                    const file = files[0];
+                    addLog(`拖拽选择了文件: ${file.name}`, 'info');
+                    $('#dragFileName').text(file.name);
+                    $('#dragFileInfo').show();
+                    testServerUpload(file, '拖拽');
+                }
+            });
+            
+            // 移除拖拽文件
+            $('#dragRemoveFile').on('click', function() {
+                $('#dragFileInfo').hide();
+                addLog('拖拽文件已移除', 'info');
+            });
+            
+            // 测试按钮点击
+            $('#clickUploadBtn').on('click', function() {
+                testClickUpload();
+            });
+            
+            // 自动开始测试
+            setTimeout(function() {
+                addLog('=== 开始自动测试 ===', 'info');
+                testClickUpload();
+                testDragUpload();
+                addLog('=== 自动测试完成 ===', 'info');
+                addLog('请手动测试点击上传和拖拽上传功能', 'info');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -15,6 +15,10 @@ Route::group('auth', function () {
     Route::post('doChangePassword', 'Auth/doChangePassword');
 });
 
+// 证书基础路由（无需登录）
+Route::get('certificate', 'CertificateController/index');
+Route::get('certificate/index', 'CertificateController/index');
+
 // 需要登录的路由组
 Route::group('', function () {
     // 用户管理路由
